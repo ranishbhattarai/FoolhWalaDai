@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto px-6 py-12">
+    <div class="max-w-2xl mx-auto">
+        <!-- Payment Gateway Header -->
+        <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-t-2xl shadow-lg p-8 text-white">
+            <h1 class="font-serif text-3xl font-bold mb-2">Mock Payment Gateway</h1>
+            <p class="text-blue-100">Test payment processing - No real charges will be made</p>
+        </div>
+
+        <!-- Payment Form -->
+        <div class="bg-white rounded-b-2xl shadow-lg p-8 border-2 border-t-0 border-gray-100">
+            <!-- Order Summary -->
+            <div class="bg-gray-50 rounded-xl p-6 mb-8">
+                <h2 class="font-semibold text-gray-900 mb-4">Order Summary</h2>
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Order ID:</span>
+                        <span class="font-semibold text-gray-900">#{{ order.id }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Customer:</span>
+                        <span class="font-semibold text-gray-900">{{ order.full_name }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Items:</span>
+                        <span class="font-semibold text-gray-900">{{ order.orderitem_set.count }}</span>
+                    </div>
+                    <div class="flex justify-between border-t pt-2 mt-2">
+                        <span class="font-semibold text-gray-900">Total Amount:</span>
+                        <span class="font-bold text-2xl text-green-600">₨{{ order.total_price }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Info -->
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-6 mb-8">
+                <h3 class="font-semibold text-blue-900 mb-4 flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 5v8a2 2 0 01-2 2h-5l-5 4v-4H4a2 2 0 01-2-2V5a2 2 0 012-2h12a2 2 0 012 2zm-11-1a1 1 0 11-2 0 1 1 0 012 0zM8 7a1 1 0 11-2 0 1 1 0 012 0zm4-1a1 1 0 11-2 0 1 1 0 012 0z"/>
+                    </svg>
+                    <span>Test Card Information</span>
+                </h3>
+                <p class="text-sm text-blue-700 mb-4">This is a test payment. Use the card below:</p>
+                <div class="bg-white rounded-lg p-4 font-mono text-sm space-y-2">
+                    <div><span class="text-gray-600">Card Number:</span> <span class="font-bold text-gray-900">4111 1111 1111 1111</span></div>
+                    <div><span class="text-gray-600">Exp Date:</span> <span class="font-bold text-gray-900">12/25</span></div>
+                    <div><span class="text-gray-600">CVV:</span> <span class="font-bold text-gray-900">123</span></div>
+                </div>
+                <p class="text-xs text-blue-600 mt-3">💡 In a real scenario, you would enter actual payment details here.</p>
+            </div>
+
+            <!-- Payment Confirmation -->
+            <form method="POST" class="space-y-4">
+                {% csrf_token %}
+                
+                <div class="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-4 flex items-start space-x-3">
+                    <svg class="w-6 h-6 text-yellow-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"/>
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-yellow-900">This is a mock payment for testing</p>
+                        <p class="text-sm text-yellow-700">Click "Confirm Payment" to simulate a successful transaction.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mt-8">
+                    <button type="submit" name="action" value="cancel" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-xl transition font-semibold">
+                        Cancel Payment
+                    </button>
+                    <button type="submit" name="action" value="confirm" class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-3 rounded-xl transition font-semibold flex items-center justify-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Confirm Payment</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Security Note -->
+        <div class="mt-6 bg-blue-50 rounded-xl p-4 border border-blue-200">
+            <p class="text-sm text-blue-700 flex items-start space-x-2">
+                <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"/>
+                </svg>
+                <span><strong>🔒 Secure:</strong> This is a mock payment gateway for development/testing purposes only. No actual payment processing occurs.</span>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

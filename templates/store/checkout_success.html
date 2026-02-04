@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto px-6 py-12">
+    <div class="max-w-2xl mx-auto">
+        <!-- Success Message -->
+        <div class="bg-green-50 border-2 border-green-300 rounded-2xl p-8 mb-8">
+            <div class="flex items-center justify-center mb-6">
+                <svg class="w-16 h-16 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+            </div>
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-center text-green-700 mb-3">
+                {% if order.payment_method == 'mock' and order.payment_status == 'completed' %}
+                Payment Successful!
+                {% else %}
+                Order Confirmed!
+                {% endif %}
+            </h1>
+            <p class="text-center text-green-600 text-lg">Thank you for your order. We'll deliver your flowers with care.</p>
+        </div>
+
+        <!-- Order Details -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="font-serif text-2xl font-bold text-rose-900 mb-6">Order Details</h2>
+            
+            <div class="space-y-4 mb-6">
+                <div class="flex justify-between items-start pb-4 border-b border-gray-200">
+                    <div>
+                        <p class="text-gray-600 text-sm">Order ID</p>
+                        <p class="font-semibold text-gray-900">#{{ order.id }}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-gray-600 text-sm">Order Date</p>
+                        <p class="font-semibold text-gray-900">{{ order.created_at|date:"M d, Y" }}</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <p class="text-gray-600 text-sm">Delivery To</p>
+                        <p class="font-semibold text-gray-900">{{ order.full_name }}</p>
+                        <p class="text-gray-700">{{ order.address }}</p>
+                    </div>
+                    {% if order.phone %}
+                    <div>
+                        <p class="text-gray-600 text-sm">Phone</p>
+                        <p class="font-semibold text-gray-900">{{ order.phone }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                        <div>
+                            <p class="text-gray-600 text-sm">Payment Method</p>
+                            <p class="font-semibold text-gray-900">
+                                {% if order.payment_method == 'cod' %}
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                                    💵 Cash on Delivery (COD)
+                                </span>
+                                {% else %}
+                                {{ order.get_payment_method_display }}
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="mt-2">
+                            <p class="text-gray-600 text-sm">Payment Status</p>
+                            <p class="font-semibold">
+                                {% if order.payment_status == 'pending' %}
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">⏳ Pending Payment</span>
+                                {% elif order.payment_status == 'completed' %}
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">✓ Completed</span>
+                                {% else %}
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800">✗ Failed</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Items -->
+            <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                <h3 class="font-serif text-lg font-bold text-rose-900 mb-4">Items Ordered</h3>
+                <div class="space-y-3">
+                    {% for item in order.orderitem_set.all %}
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold text-gray-900">{{ item.product.name }}</p>
+                            <p class="text-gray-600 text-sm">Quantity: {{ item.quantity }}</p>
+                        </div>
+                        <span class="font-semibold text-rose-600">₨{{ item.product.price }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Total -->
+            <div class="border-t-2 border-rose-200 pt-6">
+                <div class="flex justify-between items-center">
+                    <span class="font-serif text-2xl font-bold text-rose-900">Total Amount</span>
+                    <span class="font-serif text-3xl font-bold text-rose-600">₨{{ order.total_price }}</span>
+                </div>
+                <p class="text-sm text-green-600 mt-2">✓ Free delivery included</p>
+            </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="bg-gradient-to-r from-rose-50 to-pink-50 rounded-2xl shadow-lg p-8 mb-8">
+            <h3 class="font-serif text-xl font-bold text-rose-900 mb-4">What Happens Next?</h3>
+            <ol class="space-y-3 text-gray-700">
+                <li class="flex items-start space-x-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 bg-rose-600 text-white rounded-full flex-shrink-0 text-sm font-bold">1</span>
+                    <span>Your order is confirmed and we're preparing your flowers</span>
+                </li>
+                <li class="flex items-start space-x-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 bg-rose-600 text-white rounded-full flex-shrink-0 text-sm font-bold">2</span>
+                    <span>Fresh flowers will be carefully arranged</span>
+                </li>
+                <li class="flex items-start space-x-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 bg-rose-600 text-white rounded-full flex-shrink-0 text-sm font-bold">3</span>
+                    <span>We'll deliver it to your address on the scheduled date</span>
+                </li>
+                <li class="flex items-start space-x-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 bg-rose-600 text-white rounded-full flex-shrink-0 text-sm font-bold">4</span>
+                    <span>Enjoy your beautiful flowers!</span>
+                </li>
+            </ol>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4">
+            <a href="{% url 'home' %}" class="flex-1 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-center px-6 py-4 rounded-xl hover:from-rose-600 hover:to-pink-600 transition-all duration-300 font-semibold shadow-lg hover:shadow-xl transform hover:scale-105">
+                <span class="flex items-center justify-center space-x-2">
+                    <span>Continue Shopping</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </span>
+            </a>
+            <a href="{% url 'cart' %}" class="flex-1 bg-white text-rose-600 text-center px-6 py-4 rounded-xl border-2 border-rose-600 hover:bg-rose-50 transition-all duration-300 font-semibold shadow-lg hover:shadow-xl">
+                <span class="flex items-center justify-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span>Back to Cart</span>
+                </span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
