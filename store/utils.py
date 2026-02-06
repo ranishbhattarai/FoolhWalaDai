@@ -13,8 +13,8 @@ def get_available_delivery_dates():
         # After cut-off: start from day after tomorrow
         start_date = now.date() + timedelta(days=2)
     else:
-        # Before cut-off: start from tomorrow
-        start_date = now.date() + timedelta(days=1)
+        # Before cut-off: start from today
+        start_date = now.date()
     
     dates = []
     current_date = start_date
